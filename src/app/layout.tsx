@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { RTL_LOCALES } from "@/i18n/config";
 import { getBranding } from "@/lib/settings";
 import "./globals.css";
+import "./public-site.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await getBranding().catch(() => null);

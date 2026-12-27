@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Bot, Check, Inbox, Megaphone, Sparkles, Users } from "lucide-react";
-import { Brand } from "@/components/brand";
+import { PublicSite } from "@/components/public-site";
+import { PublicHero } from "@/components/public-hero";
 import { buttonVariants } from "@/components/ui/button";
 import { formatMoney } from "@/lib/billing/money";
 import { FEATURE_KEYS, LIMIT_KEYS, UNLIMITED, readFeatures, readLimits } from "@/lib/billing/plans";
@@ -21,42 +22,25 @@ export default async function HomePage() {
     { icon: Sparkles, title: t("featureAi"), text: t("featureAiText") },
   ];
   return (
-    <div className="min-h-screen bg-background">
-      <header className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <Brand appName={brand.appName} logoUrl={brand.logoUrl} className="min-w-0" />
-        <nav className="ms-auto flex items-center gap-2">
-          <Link href="/login" className={buttonVariants({ variant: "ghost" })}>
-            {t("signIn")}
-          </Link>
-          <Link href="/register" className={buttonVariants()}>
-            {t("getStarted")}
-          </Link>
-        </nav>
-      </header>
-      <main className="mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 sm:pt-24">
-        <section className="mx-auto max-w-3xl text-center">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{t("heading")}</h1>
-          <p className="mt-5 text-lg text-muted-foreground">{t("subheading")}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/register" className={buttonVariants({ size: "lg" })}>
-              {t("getStarted")}
-            </Link>
-            <Link href="/login" className={buttonVariants({ size: "lg", variant: "outline" })}>
-              {t("signIn")}
-            </Link>
+    <PublicSite brand={brand}>
+      <main>
+        <PublicHero />
+        <section id="features" className="pub_section">
+          <div className="pub_sectionKicker">Built for your team</div>
+          <h2 className="pub_sectionTitle">A complete WhatsApp workspace</h2>
+          <p className="pub_sectionIntro">{t("subheading")}</p>
+          <div className="pub_featureGrid">
+          {features.map(({ icon: Icon, title, text }) => (
+            <article key={title} className="pub_featureCard">
+              <div className="pub_featureIcon"><Icon size={23} /></div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
           </div>
         </section>
-        <section className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-xl border p-6">
-              <Icon className="size-6 text-primary" />
-              <h2 className="mt-4 font-semibold">{title}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{text}</p>
-            </div>
-          ))}
-        </section>
         {plans.length > 0 && (
-          <section id="pricing" className="mt-24">
+          <section id="pricing" className="mx-auto mt-24 max-w-6xl px-4 pb-16 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
               <h2 className="text-3xl font-bold tracking-tight">{t("pricing")}</h2>
               <p className="mt-3 text-muted-foreground">{t("pricingText")}</p>
@@ -113,6 +97,6 @@ export default async function HomePage() {
           </section>
         )}
       </main>
-    </div>
+    </PublicSite>
   );
 }

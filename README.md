@@ -58,6 +58,37 @@ React 19, Prisma and PostgreSQL.
 
 More screenshots are in [`documentation/images`](documentation/images).
 
+## Work In Progress
+1. Revenue & Commerce Features (Highest Demand)
+Quotations, GST Invoices & Payment Links: Let sales reps generate PDF quotes or invoices straight from a chat thread and send them with a Razorpay/UPI payment link. Trigger automated WhatsApp utility templates for Quote Sent, Payment Received, and Payment Reminder.
+
+WhatsApp Catalog & Native Forms (Flows): Sync a product catalog so customers can browse items and build carts inside WhatsApp, and add WhatsApp Flows (in-chat forms) for lead capture, bookings, or site-visit scheduling.
+
+WooCommerce / Shopify Automation: Add one-click webhooks for order confirmations, shipping/delivery updates, abandoned cart recovery, and COD-to-prepaid verification (a major differentiator for Interakt and Indian D2C brands).
+
+2. Lead-Gen & Growth Modules (Indian Market Essentials)
+Click-to-WhatsApp Ads Manager & Attribution: Capture the ad source (referral payload) when a lead clicks a Facebook/Instagram ad so businesses can track which ad campaign generated actual sales and ROI, not just clicks.
+
+IndiaMART / JustDial / Facebook Lead Ads Sync: Auto-import leads from common Indian lead portals directly into the CRM pipeline and fire an instant introductory WhatsApp template within 10 seconds.
+
+AI Template & Broadcast Assistant: Add a button inside the Template Manager that rewrites promotional copy to reduce Meta rejection rates (since marketing templates are scrutinized hardest).
+
+3. Multi-Tenant SaaS & Agency Polish
+Meta Embedded Signup: Right now, your users either scan a QR code or paste Cloud API tokens manually. Adding Meta's Embedded Signup ("Connect with Facebook") button is essential before you sell subscriptions publicly.
+
+Per-Message Prepaid Wallet (Optional Markup): Because Meta charges per delivered message in India (roughly ₹0.86 marketing and ₹0.115 utility/authentication direct from Meta, before GST), adding a built-in wallet lets clients recharge once and lets you charge a small markup (like Wati/AiSensy/Interakt do) on top of your monthly plan.
+
+Smart Retargeting on Broadcasts: Let users filter a completed campaign by Delivered, Read, or Replied and send a one-click follow-up broadcast only to people who read but didn't reply.
+
+4. Team Performance & Analytics
+Agent SLA & Response-Time Reports: Track first-response time, resolution time, chats handled per agent, and conversion rate by team member.
+
+Auto-Assignment Rules: Round-robin assignment or keyword/department routing (e.g., messages containing "order" go to Dispatch; "price" or "quote" go to Sales).
+
+Bilingual / Hinglish Templates & Quick Replies: Pre-built Hindi/Hinglish and regional-language canned replies and template packs for local retail, furniture, interior, and service businesses.
+
+
+
 ## Hosted version & paid installation
 
 Need CRM for WhatsApp hosted for you, installed on your own server, or customised? Contact

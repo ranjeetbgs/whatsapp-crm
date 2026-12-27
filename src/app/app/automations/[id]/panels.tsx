@@ -175,8 +175,22 @@ export function TestDialog({ flowId, accounts, onClose }: { flowId: string; acco
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+      let variables: Record<string, string> = {};
+      try {
+        const raw = String(f.get("variables") || "").trim();
+        if (raw) {
+          const parsed: unknown = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed) ||
+            Object.entries(parsed).some(([key, value]) => !/^[a-z][a-z0-9_]{0,39}$/.test(key) || typeof value !== "string" || value.length > 1000)) {
+            throw new Error("Invalid variables");
+          }
+          variables = parsed as Record<string, string>;
+        }
+      } catch {
+        return setError("Enter a JSON object with lowercase variable names and text values.");
+      }
     setPending(true);
-    const res = await apiFetch<{ conversationId: string }>(`/api/flows/${flowId}/start`, { body: { phone: f.get("phone"), accountId: f.get("accountId") } });
+      const res = await apiFetch<{ conversationId: string }>(`/api/flows/${flowId}/start`, { body: { phone: f.get("phone"), accountId: f.get("accountId"), variables } });
     setPending(false);
     if (!res.ok) return setError(res.error);
     setStarted(res.data!.conversationId);
@@ -223,6 +237,10 @@ export function TestDialog({ flowId, accounts, onClose }: { flowId: string; acco
                   </NativeSelect>
                 </div>
                 <Field id="phone" label={t("yourPhone")} required inputMode="tel" placeholder="+91 90000 12345" />
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="variables">Variables (optional JSON)</Label>
+                    <textarea id="variables" name="variables" className="min-h-20 rounded-md border p-2 font-mono text-sm" placeholder={'{"order_id":"1234","shipping_status":"delivered"}'} />
+                  </div>
               </>
             )}
             <div className="flex justify-end gap-2">

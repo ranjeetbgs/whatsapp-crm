@@ -15,7 +15,7 @@ import { apiFetch } from "@/lib/client/api-client";
 import { cn } from "@/lib/utils";
 import type { FlowInfo } from "./[id]/panels";
 
-const STARTERS = ["blank", "welcome_menu", "lead_capture"] as const;
+const STARTERS = ["blank", "welcome_menu", "lead_capture", "order_confirmation", "shipping_update", "cart_recovery", "cod_preference"] as const;
 
 export function FlowsList({ canManage }: { canManage: boolean }) {
   const t = useTranslations("flows");
@@ -157,30 +157,29 @@ function NewFlowDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <form onSubmit={submit} className="grid gap-4">
-          <DialogHeader>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl overflow-hidden sm:max-w-5xl">
+        <form onSubmit={submit} className="flex min-h-0 max-h-[calc(100dvh-4rem)] flex-col gap-4">
+          <DialogHeader className="shrink-0 pr-8">
             <DialogTitle>{t("new")}</DialogTitle>
             <DialogDescription>{t("newText")}</DialogDescription>
           </DialogHeader>
-          <FormMessage type="error">{error}</FormMessage>
-          <Field id="name" label={t("name")} required maxLength={100} placeholder={t("namePlaceholder")} autoFocus />
-          <div className="grid gap-2" role="radiogroup" aria-label={t("startFrom")}>
+          <div className="shrink-0">
+            <FormMessage type="error">{error}</FormMessage>
+            <Field id="name" label={t("name")} required maxLength={100} placeholder={t("namePlaceholder")} autoFocus />
+          </div>
+          <div className="grid min-h-0 auto-rows-max grid-cols-1 gap-3 overflow-y-auto overscroll-contain p-1 sm:grid-cols-2 md:grid-cols-3" role="radiogroup" aria-label={t("startFrom")}>
             {STARTERS.map((s) => (
-              <button
+              <label
                 key={s}
-                type="button"
-                role="radio"
-                aria-checked={starter === s}
-                onClick={() => setStarter(s)}
-                className={cn("rounded-lg border p-3 text-left", starter === s ? "border-primary bg-primary/5" : "hover:bg-muted")}
+                className={cn("min-h-24 cursor-pointer rounded-lg border p-3 text-left transition-colors focus-within:outline-2 focus-within:outline-primary", starter === s ? "border-primary bg-primary/5" : "hover:bg-muted")}
               >
+                <input type="radio" name="starter" value={s} checked={starter === s} onChange={() => setStarter(s)} className="sr-only" />
                 <div className="text-sm font-medium">{t(`starter.${s}.title`)}</div>
                 <div className="text-xs text-muted-foreground">{t(`starter.${s}.text`)}</div>
-              </button>
+              </label>
             ))}
           </div>
-          <div className="flex justify-end gap-2">
+          <div className="flex shrink-0 justify-end gap-2 border-t pt-3">
             <Button type="button" variant="ghost" onClick={onClose}>
               {t("cancel")}
             </Button>

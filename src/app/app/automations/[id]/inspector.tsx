@@ -13,6 +13,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { STEP_META, type StepType } from "./nodes";
 
 export interface InspectorContext {
+  flowId: string;
+  trigger: string;
   members: Member[];
   pipelines: PipelineItem[];
   tagNames: string[];
@@ -26,6 +28,34 @@ const BUILT_IN = ["first_name", "name", "phone", "email", "last_message"];
 
 let optSeq = 0;
 const newOptionId = () => `opt_${Date.now().toString(36)}${(optSeq++).toString(36)}`;
+
+function ApiStartHelp({ flowId }: { flowId: string }) {
+  const t = useTranslations("flows");
+  const endpoint = `/api/v1/flows/${flowId}/start`;
+  const example = JSON.stringify({ phone: "+919876543210", variables: { order_id: "12345" } }, null, 2);
+  async function copy(value: string) {
+    try { await navigator.clipboard.writeText(value); toast.success(t("apiStartCopied")); }
+    catch { toast.error(t("apiStartCopyFailed")); }
+  }
+  return <section className="grid gap-3 rounded-lg border bg-muted/30 p-3">
+    <h3 className="text-sm font-semibold">{t("apiStartTitle")}</h3>
+    <p className="text-xs text-muted-foreground">{t("apiStartDescription")}</p>
+    <div className="grid gap-1.5">
+      <span className="text-xs font-medium">{t("apiStartEndpoint")}</span>
+      <code className="break-all rounded bg-background p-2 text-xs">POST {endpoint}</code>
+      <Button type="button" variant="outline" size="sm" className="justify-self-start"
+        onClick={() => void copy(window.location.origin + endpoint)}><Copy />{t("apiStartCopyUrl")}</Button>
+    </div>
+    <div className="grid gap-1.5">
+      <span className="text-xs font-medium">{t("apiStartBody")}</span>
+      <pre className="overflow-x-auto rounded bg-background p-2 text-xs">{example}</pre>
+      <Button type="button" variant="outline" size="sm" className="justify-self-start"
+        onClick={() => void copy(example)}><Copy />{t("apiStartCopyBody")}</Button>
+    </div>
+    <p className="text-xs text-muted-foreground">{t("apiStartFields")}</p>
+    <p className="text-xs text-muted-foreground">{t("apiStartWindow")}</p>
+  </section>;
+}
 
 /** Text area with buttons that insert {{variables}} at the cursor */
 function TemplateText({ id, label, value, onChange, vars, rows = 4, max = 1024, placeholder }: { id: string; label: string; value: string; onChange: (v: string) => void; vars: string[]; rows?: number; max?: number; placeholder?: string }) {
@@ -94,7 +124,10 @@ export function Inspector({
   let form: React.ReactNode = null;
   switch (type) {
     case "start":
-      form = <p className="text-sm text-muted-foreground">{t("startHelp")}</p>;
+      form = <>
+        <p className="text-sm text-muted-foreground">{t("startHelp")}</p>
+        {ctx.trigger === "MANUAL" && <ApiStartHelp flowId={ctx.flowId} />}
+      </>;
       break;
     case "message": {
       const media = data.media as { fileName: string } | null | undefined;

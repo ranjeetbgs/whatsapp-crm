@@ -1,9 +1,64 @@
 import type { FlowTrigger } from "@/generated/prisma/client";
 import { emptyGraph, type FlowGraph } from "./graph";
 
+function messageStarter(text: string): FlowGraph {
+  return {
+    nodes: [
+      { id: "start", type: "start", position: { x: 0, y: 0 }, data: {} },
+      { id: "message", type: "message", position: { x: 0, y: 140 }, data: { text } },
+      { id: "end", type: "end", position: { x: 0, y: 280 }, data: { text: "", close: false } },
+    ],
+    edges: [
+      { id: "e1", source: "start", sourceHandle: "next", target: "message" },
+      { id: "e2", source: "message", sourceHandle: "next", target: "end" },
+    ],
+  };
+}
+
 /** Ready-made flows to start from in the builder */
 export const STARTERS: Record<string, { trigger: FlowTrigger; keywords: string[]; graph: () => FlowGraph }> = {
   blank: { trigger: "KEYWORD", keywords: [], graph: emptyGraph },
+
+  order_confirmation: {
+    trigger: "MANUAL",
+    keywords: [],
+    graph: () => messageStarter("Hi {{first_name|there}}, your order {{order_id|}} is confirmed. Thank you for shopping with us!"),
+  },
+  shipping_update: {
+    trigger: "MANUAL",
+    keywords: [],
+    graph: () => messageStarter("Hi {{first_name|there}}, order {{order_id|}} is now {{shipping_status|being processed}}. {{tracking_url|}}"),
+  },
+  cart_recovery: {
+    trigger: "MANUAL",
+    keywords: [],
+    graph: () => messageStarter("Hi {{first_name|there}}, you left items in your cart. You can continue your checkout here: {{cart_url|reply if you need help placing your order}}."),
+  },
+  cod_preference: {
+    trigger: "MANUAL",
+    keywords: [],
+    graph: () => ({
+      nodes: [
+        { id: "start", type: "start", position: { x: 240, y: 0 }, data: {} },
+        { id: "choose", type: "menu", position: { x: 240, y: 140 }, data: {
+          text: "Hi {{first_name|there}}, please confirm how you would like to pay for your order {{order_id|}}.",
+          options: [{ id: "prepaid", title: "Switch to prepaid" }, { id: "cod", title: "Keep cash on delivery" }],
+          listButton: "Choose", saveAs: "payment_preference",
+        } },
+        { id: "prepaid_tag", type: "tags", position: { x: 0, y: 320 }, data: { add: ["Prepaid requested"], remove: [] } },
+        { id: "cod_tag", type: "tags", position: { x: 480, y: 320 }, data: { add: ["COD confirmed"], remove: [] } },
+        { id: "prepaid_reply", type: "end", position: { x: 0, y: 480 }, data: { text: "We’ve noted your preference for prepaid. Our team will share the next steps.", close: false } },
+        { id: "cod_reply", type: "end", position: { x: 480, y: 480 }, data: { text: "Thank you for confirming cash on delivery.", close: false } },
+      ],
+      edges: [
+        { id: "e1", source: "start", sourceHandle: "next", target: "choose" },
+        { id: "e2", source: "choose", sourceHandle: "prepaid", target: "prepaid_tag" },
+        { id: "e3", source: "choose", sourceHandle: "cod", target: "cod_tag" },
+        { id: "e4", source: "prepaid_tag", sourceHandle: "next", target: "prepaid_reply" },
+        { id: "e5", source: "cod_tag", sourceHandle: "next", target: "cod_reply" },
+      ],
+    }),
+  },
 
   // Greets new chats with a menu, collects a lead or hands over to a person
   welcome_menu: {

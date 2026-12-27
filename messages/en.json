@@ -1157,6 +1157,22 @@
     "namePlaceholder": "e.g. Welcome bot",
     "startFrom": "Start from",
     "starter": {
+        "order_confirmation": {
+          "title": "Order confirmation",
+          "text": "Create a manual order confirmation flow using order_id."
+        },
+        "shipping_update": {
+          "title": "Shipping and delivery update",
+          "text": "Share shipping_status and tracking_url for an order."
+        },
+        "cart_recovery": {
+          "title": "Abandoned cart recovery",
+          "text": "Follow up with a customer using their cart_url."
+        },
+        "cod_preference": {
+          "title": "COD payment preference",
+          "text": "Ask the customer to keep COD or request prepaid, and tag their choice."
+        },
       "blank": {
         "title": "Blank",
         "text": "Start with a single message and build your own."
@@ -1235,6 +1251,16 @@
       "end": "Ends the flow, optionally with a last message and closing the chat."
     },
     "startHelp": "Every flow has one Start. Connect it to the first step.",
+    "apiStartTitle": "Start with the API",
+    "apiStartDescription": "Send a JSON POST request to your CRM base URL plus this path. Use your workspace API access and turn the flow on first.",
+    "apiStartEndpoint": "Endpoint",
+    "apiStartCopyUrl": "Copy full URL",
+    "apiStartBody": "Example JSON body",
+    "apiStartCopyBody": "Copy JSON",
+    "apiStartCopied": "Copied",
+    "apiStartCopyFailed": "Could not copy to the clipboard.",
+    "apiStartFields": "Phone is the customer number with country code. Use variables such as order_id in message placeholders. An optional account_id selects the WhatsApp number.",
+    "apiStartWindow": "For official WhatsApp numbers, a flow requires an open 24-hour conversation window.",
     "noMatch": "No valid answer",
     "answered": "Answered",
     "yes": "Yes",

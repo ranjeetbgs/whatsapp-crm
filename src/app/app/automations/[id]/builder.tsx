@@ -315,7 +315,7 @@ function BuilderInner({
       onChange={updateSelected}
       onDelete={deleteSelected}
       onDuplicate={duplicateSelected}
-      ctx={{ members, pipelines, tagNames, fields, variables }}
+        ctx={{ members, pipelines, tagNames, fields, variables, flowId: flow.id, trigger: flow.trigger }}
     />
   ) : (
     <div className="grid gap-2 p-4 text-sm text-muted-foreground">
